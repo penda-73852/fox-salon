@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fox | Салон красоты на Космонавтов</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0808;
+            color: #f0ede8;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 8, 8, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(230, 126, 34, 0.3);
+            padding: 14px 0;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: #e67e22;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            font-size: 0.7rem;
+            display: block;
+            font-family: 'Inter', sans-serif;
+            color: #e67e22;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #f0ede8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #e67e22;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #e67e22;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #e67e22;
+            color: #0a0808;
+        }
+
+        .hero {
+            margin-top: 85px;
+            min-height: 90vh;
+            background: linear-gradient(107deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 100%), url('https://placehold.co/1600x900/1f1c1c/e67e22?text=Фото+салона') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(230,126,34,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero .orange {
+            color: #e67e22;
+        }
+
+        .hero .metro-note {
+            display: inline-block;
+            background: rgba(230, 126, 34, 0.2);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: #e67e22;
+            color: #0a0808;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background: #d35400;
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(230,126,34,0.3);
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(230, 126, 34, 0.15);
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 56px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #e67e22;
+            margin: 16px auto 0;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: #161212;
+            padding: 20px 18px;
+            border-radius: 28px;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+            transition: 0.2s;
+        }
+
+        .feature-card i {
+            font-size: 1.8rem;
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h4 {
+            font-size: 0.95rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #161212;
+            border-radius: 24px;
+            padding: 18px 22px;
+            border-left: 4px solid #e67e22;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            transition: 0.2s;
+        }
+
+        .service-name {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #e67e22;
+        }
+
+        .service-desc {
+            width: 100%;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 6px;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin: 50px 0 25px;
+            color: #e67e22;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-placeholder {
+            background: #161212;
+            border-radius: 28px;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px dashed #e67e22;
+            color: #bfa98e;
+        }
+
+        .gallery-placeholder i {
+            font-size: 2.5rem;
+            color: #e67e22;
+        }
+
+        .contacts-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-details p {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .social-btn {
+            background: #161212;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #f0ede8;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border: 1px solid rgba(230, 126, 34, 0.4);
+        }
+
+        .social-btn:hover {
+            background: #e67e22;
+            color: #0a0808;
+        }
+
+        .map-card {
+            flex: 1;
+            background: #161212;
+            border-radius: 32px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        footer {
+            background: #050404;
+            text-align: center;
+            padding: 32px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 820px) {
+            .hero h1 { font-size: 2.5rem; }
+            .header-flex { flex-direction: column; }
+            .nav-links { gap: 16px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <i class="fas fa-fox logo-icon"></i>
+            <div class="logo-text">
+                Fox<br><span>салон красоты</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#services">Услуги</a>
+            <a href="#gallery">Фото</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+        <button class="btn-outline" onclick="window.location.href='tel:+79811963039'">📞 Позвонить</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Твой стиль — <span class="orange">наша забота</span></h1>
+        <div class="price-badge" style="font-size:1.3rem; background:rgba(230,126,34,0.2); backdrop-filter:blur(4px); display:inline-block; padding:8px 28px; border-radius:60px; border:1px solid #e67e22; margin:20px 0;">✂️ Стрижки, окрашивание, маникюр, педикюр, депиляция, ресницы</div>
+        <p style="font-size: 1.2rem; margin: 16px 0;">Салон на проспекте Космонавтов. Уютно, современно, для тебя и твоих близких.</p>
+        <div class="metro-note">🐾 Можно с собакой · Парковка · Wi‑Fi</div>
+        <button class="btn-primary" onclick="document.getElementById('contacts').scrollIntoView({behavior: 'smooth'});"><i class="fas fa-calendar-check"></i> Записаться онлайн</button>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Почему выбирают Fox</h2>
+        <div class="features-grid">
+            <div class="feature-card"><i class="fas fa-parking"></i><h4>Парковка</h4></div>
+            <div class="feature-card"><i class="fab fa-cc-mastercard"></i><h4>Оплата картой</h4></div>
+            <div class="feature-card"><i class="fas fa-wifi"></i><h4>Wi-Fi</h4></div>
+            <div class="feature-card"><i class="fas fa-dog"></i><h4>Можно с собакой</h4></div>
+            <div class="feature-card"><i class="fas fa-gift"></i><h4>Подарочный сертификат</h4></div>
+            <div class="feature-card"><i class="fas fa-feather-alt"></i><h4>Окрашивание хной</h4></div>
+            <div class="feature-card"><i class="fas fa-hand-sparkles"></i><h4>Вельвет ресниц, бровей</h4></div>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <h2 class="section-title">Наши услуги и цены</h2>
+
+        <h3 class="category-title"><i class="fas fa-cut"></i> Парикмахерские услуги</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Стрижка женская + укладка фен (до плеч)</span><span class="service-price">1 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка женская + укладка фен (до лопаток)</span><span class="service-price">1 600 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка женская + укладка фен (ниже лопаток)</span><span class="service-price">1 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка женская + укладка локоны (до плеч)</span><span class="service-price">2 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка женская + укладка локоны (до лопаток)</span><span class="service-price">2 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка женская + укладка локоны (ниже лопаток)</span><span class="service-price">3 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка мужская модельная + мытье</span><span class="service-price">1 150 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка мужская под 2-3 насадки + мытье</span><span class="service-price">900 ₽</span></div>
+            <div class="service-card"><span class="service-name">Стрижка мужская под ноль</span><span class="service-price">500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Оформление бороды</span><span class="service-price">650 ₽</span></div>
+            <div class="service-card"><span class="service-name">Комплекс: мужская модельная стрижка + борода</span><span class="service-price">1 600 ₽</span></div>
+            <div class="service-card"><span class="service-name">Комплекс: стрижка под насадки + борода</span><span class="service-price">1 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">Окрашивание волос в один тон (материалы+работа)</span><span class="service-price">2 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">Окрашивание корней</span><span class="service-price">1 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">Мелирование волос (от длины)</span><span class="service-price">6 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Сложное окрашивание (от длины)</span><span class="service-price">6 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Химическая завивка (биозавивка)</span><span class="service-price">4 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Fusio Dose Kerastase</span><span class="service-price">1 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">Счастье для волос от LEBEL (до макс длины)</span><span class="service-price">4 200 ₽</span></div>
+            <div class="service-card"><span class="service-name">Причёска (вечерняя/свадебная)</span><span class="service-price">3 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Укладка волос ФЕН (до плеч/лопаток/ниже)</span><span class="service-price">1 100 / 1 300 / 1 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Укладка волос ЛОКОНЫ (до плеч/лопаток/ниже)</span><span class="service-price">1 800 / 2 000 / 2 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Французская коса</span><span class="service-price">1 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Афрокудри</span><span class="service-price">3 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Дополнительное мытье головы</span><span class="service-price">300 ₽</span></div>
+            <div class="service-card"><span class="service-name">Маска увлажняющая / филлер LADOR</span><span class="service-price">200 / 350 ₽</span></div>
+        </div>
+
+        <h3 class="category-title"><i class="fas fa-hand-peace"></i> Ногтевая студия</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Маникюр без снятия и покрытия (классика/комби)</span><span class="service-price">1 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">‼️ Маникюр + покрытие + снятие</span><span class="service-price">2 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">‼️ Укрепление + маникюр + покрытие + снятие</span><span class="service-price">2 650 ₽</span></div>
+            <div class="service-card"><span class="service-name">‼️ Коррекция наращенных + укрепление + маникюр + покрытие</span><span class="service-price">2 900 ₽</span></div>
+            <div class="service-card"><span class="service-name">Наращивание ногтей (до макс длины, покрытие включено)</span><span class="service-price">4 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Мужской маникюр</span><span class="service-price">1 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">Дизайн 1 вида / больше 2х комбинаций</span><span class="service-price">500 / 700 ₽</span></div>
+            <div class="service-card"><span class="service-name">Покрытие обычным лаком</span><span class="service-price">500 ₽</span></div>
+            <div class="service-card"><span class="service-name">SPA уход для рук (холодная парафинотерапия)</span><span class="service-price">500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Smart педикюр полный (без покрытия)</span><span class="service-price">2 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">Полный аппаратный педикюр + покрытие + снятие</span><span class="service-price">2 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">Педикюр жидкое лезвие + покрытие + снятие в подарок</span><span class="service-price">2 800 ₽</span></div>
+            <div class="service-card"><span class="service-name">‼️ Smart педикюр + покрытие + снятие в подарок</span><span class="service-price">3 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">‼️ Педикюр аппаратный (только пальчики) + покрытие</span><span class="service-price">2 200 ₽</span></div>
+            <div class="service-card"><span class="service-name">Мужской педикюр аппаратный</span><span class="service-price">2 400 ₽</span></div>
+        </div>
+
+        <h3 class="category-title"><i class="fas fa-eye"></i> Ресницы</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Наращивание 1D</span><span class="service-price">2 390 ₽</span></div>
+            <div class="service-card"><span class="service-name">1.5D → 2 490 ₽ | 2D → 2 590 ₽ | 3D → 2 790 ₽</span><span class="service-price"></span></div>
+            <div class="service-card"><span class="service-name">4D → 3 090 ₽ | 5D → 3 590 ₽ | 6D → 3 890 ₽</span><span class="service-price"></span></div>
+            <div class="service-card"><span class="service-name">Коррекция наращенных ресниц (только работа)</span><span class="service-price">1 400 ₽</span></div>
+            <div class="service-card"><span class="service-name">Ламинирование ресниц + окрашивание</span><span class="service-price">2 100 ₽</span></div>
+            <div class="service-card"><span class="service-name">Мокрый эффект</span><span class="service-price">300 ₽</span></div>
+            <div class="service-card"><span class="service-name">Добавление цветных ресниц</span><span class="service-price">300 ₽</span></div>
+            <div class="service-card"><span class="service-name">Снятие наращенных ресниц (чужая работа)</span><span class="service-price">300 ₽</span></div>
+        </div>
+
+        <h3 class="category-title"><i class="fas fa-brow"></i> Брови</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Коррекция бровей</span><span class="service-price">890 ₽</span></div>
+            <div class="service-card"><span class="service-name">Окрашивание бровей краской</span><span class="service-price">890 ₽</span></div>
+            <div class="service-card"><span class="service-name">❗️ Коррекция + окрашивание</span><span class="service-price">1 190 ₽</span></div>
+            <div class="service-card"><span class="service-name">Долговременная укладка бровей + окрашивание + коррекция</span><span class="service-price">2 100 ₽</span></div>
+            <div class="service-card"><span class="service-name">Счастье для бровей / ботокс для бровей</span><span class="service-price">690 ₽</span></div>
+            <div class="service-card"><span class="service-name">Окрашивание ресниц</span><span class="service-price">690 ₽</span></div>
+        </div>
+
+        <h3 class="category-title"><i class="fas fa-feather"></i> Депиляция воском</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Подмышечная впадина</span><span class="service-price">600 ₽</span></div>
+            <div class="service-card"><span class="service-name">Верхняя губа</span><span class="service-price">350 ₽</span></div>
+            <div class="service-card"><span class="service-name">Руки полностью</span><span class="service-price">1 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Ноги голени</span><span class="service-price">1 300 ₽</span></div>
+            <div class="service-card"><span class="service-name">Ноги бедро</span><span class="service-price">1 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Ноги полностью</span><span class="service-price">2 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Бикини тотал</span><span class="service-price">1 700 ₽</span></div>
+            <div class="service-card"><span class="service-name">Комбо: бикини тотал + ноги полностью + подмышки</span><span class="service-price">4 200 ₽</span></div>
+            <div class="service-card"><span class="service-name">Комбо: голень + бикини тотал + подмышки</span><span class="service-price">3 200 ₽</span></div>
+        </div>
+
+        <h3 class="category-title"><i class="fas fa-long-arrow-alt-up"></i> Наращивание волос</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Капсуляция волос (за ед.)</span><span class="service-price">20 ₽</span></div>
+            <div class="service-card"><span class="service-name">Наращивание без капсуляции (за ед.)</span><span class="service-price">35 ₽</span></div>
+            <div class="service-card"><span class="service-name">Снятие наращенных волос (за ед.)</span><span class="service-price">17 ₽</span></div>
+            <div class="service-card"><span class="service-name">Распутывание колтунов</span><span class="service-price">1 500 ₽</span></div>
+        </div>
+
+        <h3 class="category-title"><i class="fas fa-brush"></i> Перманентный макияж</h3>
+        <div class="services-grid">
+            <div class="service-card"><span class="service-name">Перманент бровей</span><span class="service-price">6 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Перманент губ</span><span class="service-price">6 000 ₽</span></div>
+            <div class="service-card"><span class="service-name">Коррекция перманентного макияжа</span><span class="service-price">3 500 ₽</span></div>
+            <div class="service-card"><span class="service-name">Удаление татуажа (ревумер)</span><span class="service-price">3 000 ₽</span></div>
+        </div>
+
+        <div style="background:#161212; border-radius:24px; padding:20px; margin-top:40px; text-align:center;">
+            <i class="fas fa-clock" style="color:#e67e22; font-size:2rem;"></i>
+            <p style="margin-top:12px;"><strong>Работаем ежедневно с 10:00 до 20:00</strong><br>Предварительная запись обязательна. Подарочные сертификаты доступны.</p>
+        </div>
+    </div>
+</section>
+
+<section id="gallery">
+    <div class="container">
+        <h2 class="section-title">Фотографии салона и работ</h2>
+        <div class="gallery">
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i></div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i></div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i></div>
+            <div class="gallery-placeholder"><i class="fas fa-camera"></i></div>
+        </div>
+    </div>
+</section>
+
+<section id="contacts">
+    <div class="container">
+        <h2 class="section-title">Контакты и как добраться</h2>
+        <div class="contacts-wrapper">
+            <div class="contact-details">
+                <p><i class="fas fa-map-marker-alt" style="color:#e67e22;"></i> <strong>Адрес:</strong> Санкт-Петербург, проспект Космонавтов, 25</p>
+                <p><i class="fas fa-phone-alt"></i> <strong>Телефон:</strong> <a href="tel:+79811963039" style="color:#e67e22;">+7 (981) 196-30-39</a></p>
+                <p><i class="far fa-clock"></i> <strong>Часы работы:</strong> ежедневно 10:00 – 20:00</p>
+                <p><i class="fas fa-parking"></i> Парковка · <i class="fas fa-dog"></i> Можно с собакой · <i class="fas fa-wifi"></i> Wi-Fi</p>
+                <div class="social-buttons">
+                    <a href="https://wa.me/79811963039" target="_blank" class="social-btn"><i class="fab fa-whatsapp fa-lg"></i> WhatsApp</a>
+                    <a href="https://t.me/+79811963039" target="_blank" class="social-btn"><i class="fab fa-telegram fa-lg"></i> Telegram</a>
+                    <a href="https://vk.com/lisa_beauty.studio" target="_blank" class="social-btn"><i class="fab fa-vk fa-lg"></i> VK</a>
+                </div>
+                <button class="btn-primary" style="background:#161212; border:1px solid #e67e22; color:#e67e22;" onclick="window.location.href='tel:+79811963039'">📞 Позвонить сейчас</button>
+            </div>
+            <div class="map-card">
+                <i class="fas fa-map" style="font-size: 3rem; color:#e67e22;"></i>
+                <p style="margin: 16px 0;">просп. Космонавтов, 25</p>
+                <a href="https://yandex.ru/maps/?text=Санкт-Петербург, проспект Космонавтов, 25" target="_blank" class="social-btn" style="background:#161212;">Открыть Яндекс.Карты →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Fox — салон красоты на проспекте Космонавтов</p>
+    <p>Всегда рады вам и вашим питомцам 🐾</p>
+</footer>
+
+</body>
+</html>
